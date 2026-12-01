@@ -33,7 +33,7 @@ export class EventosService {
     }
 
     // B2
-    if (evento.inscritos.length > evento.cupo) {
+    if (evento.inscritos.length >= evento.cupo) { 
       throw new BadRequestException('Cupo lleno'); // 400
     }
 

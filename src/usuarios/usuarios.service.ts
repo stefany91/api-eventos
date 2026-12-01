@@ -32,7 +32,9 @@ export class UsuariosService {
 
   // B3
   private emailEnUso(email: string, excepto?: number) {
-    return this.usuarios.some((u) => u.email === email && u.id !== excepto);
+    return this.usuarios.some(
+      (u) => u.email.toLowerCase() === email.toLowerCase() && u.id !== excepto,
+);
   }
 
   crear(dto: CrearUsuarioDto) {

@@ -13,7 +13,7 @@ export class AuthService {
     const usuario = this.usuariosService.buscarPorEmail(email);
 
     // B1
-    if (usuario && (!password || usuario.password === password)) {
+    if (usuario && usuario.password === password) {
       const token = `token-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
       this.sesiones.set(token, email);
       return { token };
